@@ -10,11 +10,10 @@ interface Props {
 }
 const { idioma } = Astro.props;
 const t = textos[idioma];
-const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 ---
 
 <Base idioma={idioma} title={t.erro404.titulo} description={t.erro404.descricao} noindex>
-  <Cabecalho slot="topo" idioma={idioma} naHome={false} trocaHref={ROTAS[outro]} />
+  <Cabecalho slot="topo" idioma={idioma} naHome={false} />
   <section class="miolo pagina-erro" aria-labelledby="titulo-erro">
     <div>
       <h1 id="titulo-erro">{t.erro404.h1}</h1>

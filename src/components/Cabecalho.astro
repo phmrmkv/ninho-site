@@ -2,16 +2,14 @@
 import Logo from './Logo.astro';
 import TemaAlternar from './TemaAlternar.astro';
 import { textos } from '@/i18n';
-import { ROTAS, LINKS, type Idioma } from '@/dados/ninho';
+import { IDIOMAS, NOMES, ROTAS, LINKS, type Idioma } from '@/dados/ninho';
 
 interface Props {
   idioma: Idioma;
   /** Na 404 as âncoras apontam para a página inicial do idioma. */
   naHome?: boolean;
-  /** Destino do seletor de idioma (a página equivalente). */
-  trocaHref: string;
 }
-const { idioma, naHome = true, trocaHref } = Astro.props;
+const { idioma, naHome = true } = Astro.props;
 const t = textos[idioma];
 const base = naHome ? '' : ROTAS[idioma];
 const links = t.nav.itens.map((i) => ({ href: `${base}#${i.id}`, texto: i.texto }));
@@ -24,7 +22,14 @@ const links = t.nav.itens.map((i) => ({ href: `${base}#${i.id}`, texto: i.texto 
       {links.map((l) => <a class="link-nav" href={l.href}>{l.texto}</a>)}
       <a class="link-nav" href={LINKS.repo} rel="noopener">{t.nav.github}</a>
     </nav>
-    <a class="link-nav link-idioma" href={trocaHref} hreflang={t.idiomaTroca.lang} lang={t.idiomaTroca.lang}>{t.idiomaTroca.texto}</a>
+    <nav class="idiomas" aria-label={t.idiomaTroca}>
+      {IDIOMAS.map((id) => (
+        <a href={ROTAS[id]} lang={textos[id].htmlLang} hreflang={textos[id].htmlLang}
+          aria-label={NOMES[id]} title={NOMES[id]} aria-current={id === idioma ? 'page' : undefined}>
+          {id.toUpperCase()}
+        </a>
+      ))}
+    </nav>
     <TemaAlternar escuro={t.tema.escuro} claro={t.tema.claro} />
     <details class="menu-mobile" data-menu>
       <summary aria-label={t.nav.rotuloMenu}>

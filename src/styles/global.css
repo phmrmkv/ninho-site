@@ -123,7 +123,18 @@
 }
 .link-nav:hover { background: color-mix(in srgb, var(--tinta) 8%, transparent); }
 .link-nav[aria-current="true"] { box-shadow: inset 0 -3px 0 var(--marca); border-radius: 0.5rem 0.5rem 0 0; }
-.link-idioma { padding-inline: 0.6rem; font-size: 0.9rem; border: 2px solid var(--controle); border-radius: 0.5rem; margin-inline: 0.15rem; }
+.idiomas { display: flex; flex: none; align-items: center; }
+.idiomas a {
+  display: grid; place-items: center; min-height: 44px; min-width: 2.25rem;
+  font-size: .8125rem; font-weight: 650; text-decoration: none; color: var(--suave);
+  border-radius: .55rem;
+}
+.idiomas a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.idiomas a[aria-current="page"] { color: var(--sobre-marca); background: var(--marca); }
+@media (max-width: 410px) {
+  .idiomas a { min-width: 1.95rem; }
+  .cabecalho-linha { gap: .125rem; }
+}
 .tema-botao {
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
   border-radius: 9999px; color: var(--tinta); background: transparent; border: 0; cursor: pointer;

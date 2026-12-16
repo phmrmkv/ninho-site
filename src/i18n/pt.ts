@@ -3,7 +3,7 @@ import { VERSAO, ARQUIVOS, LINKS } from '@/dados/ninho';
 const ext = (href: string, texto: string) => `<a href="${href}" rel="noopener">${texto}</a>`;
 
 export const pt = {
-  idioma: 'pt' as 'pt' | 'en',
+  idioma: 'pt',
   htmlLang: 'pt-BR',
   hreflang: 'pt-BR',
   ogLocale: 'pt_BR',
@@ -29,7 +29,7 @@ export const pt = {
     ],
     github: 'GitHub',
   },
-  idiomaTroca: { texto: 'English', lang: 'en' },
+  idiomaTroca: 'Idioma',
   tema: { escuro: 'Mudar para o tema escuro', claro: 'Mudar para o tema claro' },
 
   hero: {

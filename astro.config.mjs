@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (pagina) => !pagina.includes('/404'),
-      i18n: { defaultLocale: 'pt', locales: { pt: 'pt-BR', en: 'en' } },
+      i18n: { defaultLocale: 'pt', locales: { pt: 'pt-BR', en: 'en', es: 'es' } },
     }),
   ],
   vite: {

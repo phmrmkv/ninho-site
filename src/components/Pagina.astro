@@ -1,5 +1,5 @@
 ---
-// A página inicial inteira. Os dois idiomas usam este mesmo componente: só o dicionário muda.
+// A página inicial inteira. Todos os idiomas usam este mesmo componente: só o dicionário muda.
 import { Picture } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Cabecalho from './Cabecalho.astro';
@@ -20,7 +20,6 @@ interface Props {
 }
 const { idioma } = Astro.props;
 const t = textos[idioma];
-const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 const imagens = { sites, portas, baixar, verificar, boasVindas } as const;
 
 const jsonld = {
@@ -43,7 +42,7 @@ const chevron =
 ---
 
 <Base idioma={idioma} title={t.meta.titulo} description={t.meta.descricao} jsonld={jsonld}>
-  <Cabecalho slot="topo" idioma={idioma} trocaHref={ROTAS[outro]} />
+  <Cabecalho slot="topo" idioma={idioma} />
 
   <section class="hero" aria-labelledby="titulo-hero">
     <div class="miolo hero-grade">

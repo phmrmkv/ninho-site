@@ -32,7 +32,7 @@ export const LINKS = {
   scoop: 'https://github.com/phmrmkv/scoop-ninho',
 } as const;
 
-export type Idioma = 'pt' | 'en';
-
-/** Caminho de cada idioma (com barra no fim, como o Astro gera). */
-export const ROTAS: Record<Idioma, string> = { pt: '/', en: '/en/' };
+export const IDIOMAS = ['pt', 'en', 'es'] as const;
+export type Idioma = (typeof IDIOMAS)[number];
+export const NOMES: Record<Idioma, string> = { pt: 'Português', en: 'English', es: 'Español' };
+export const ROTAS: Record<Idioma, string> = { pt: '/', en: '/en/', es: '/es/' };

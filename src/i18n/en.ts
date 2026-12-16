@@ -30,7 +30,7 @@ export const en: Textos = {
     ],
     github: 'GitHub',
   },
-  idiomaTroca: { texto: 'Português', lang: 'pt-BR' },
+  idiomaTroca: 'Language',
   tema: { escuro: 'Switch to dark theme', claro: 'Switch to light theme' },
 
   hero: {

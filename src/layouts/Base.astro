@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '@/styles/global.css';
-import { SITE, ROTAS, type Idioma } from '@/dados/ninho';
+import { IDIOMAS, SITE, ROTAS, type Idioma } from '@/dados/ninho';
 import { textos } from '@/i18n';
 
 interface Props {
@@ -15,7 +15,6 @@ interface Props {
 
 const { idioma, title, description, noindex = false, jsonld } = Astro.props;
 const t = textos[idioma];
-const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 const canonical = new URL(ROTAS[idioma], SITE).href;
 const imagem = new URL('/og-image.jpg', SITE).href;
 ---
@@ -47,21 +46,18 @@ const imagem = new URL('/og-image.jpg', SITE).href;
     <meta name="description" content={description} />
     {!noindex && <meta name="keywords" content={t.meta.palavras} />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {
-      !noindex && (
-        <>
-          <link rel="alternate" hreflang="pt-BR" href={new URL(ROTAS.pt, SITE).href} />
-          <link rel="alternate" hreflang="en" href={new URL(ROTAS.en, SITE).href} />
-          <link rel="alternate" hreflang="x-default" href={new URL(ROTAS.pt, SITE).href} />
-        </>
-      )
-    }
+    {!noindex && (
+      <>
+        {IDIOMAS.map((id) => <link rel="alternate" hreflang={textos[id].htmlLang} href={new URL(ROTAS[id], Astro.site).href} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL(ROTAS.pt, Astro.site).href} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={t.ogLocale} />
-    <meta property="og:locale:alternate" content={textos[outro].ogLocale} />
+    {IDIOMAS.filter((id) => id !== idioma).map((id) => <meta property="og:locale:alternate" content={textos[id].ogLocale} />)}
     <meta property="og:site_name" content="Ninho" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
