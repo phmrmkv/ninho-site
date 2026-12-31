@@ -2,7 +2,7 @@
 export const VERSAO = '0.7.0';
 export const DATA_VERSAO = '2026-11-14';
 // Versão exibida nas capturas em src/assets/capturas/. Ao trocar os PNGs para a versão atual, iguale a VERSAO.
-export const CAPTURAS_VERSAO: string = '0.5.0';
+export const CAPTURAS_VERSAO: string = '0.7.0';
 export const CAPTURAS_ATUALIZADAS = CAPTURAS_VERSAO === VERSAO;
 
 export const SITE = 'https://ninho.phmr.com.br';
