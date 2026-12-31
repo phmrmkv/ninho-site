@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Site de apresentação do Ninho (ninho.phmr.com.br), em português e inglês.",
+  "description": "Site de apresentação do Ninho (ninho.phmr.com.br), em português, inglês e espanhol.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

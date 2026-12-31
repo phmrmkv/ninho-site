@@ -1,4 +1,4 @@
-import { VERSAO, ARQUIVOS, LINKS } from '@/dados/ninho';
+import { VERSAO, CAPTURAS_VERSAO, CAPTURAS_ATUALIZADAS, ARQUIVOS, LINKS } from '@/dados/ninho';
 import type { Textos } from './tipos';
 
 const ext = (href: string, texto: string) => `<a href="${href}" rel="noopener">${texto}</a>`;
@@ -77,7 +77,7 @@ export const en: Textos = {
           {
             titulo: 'Always the newest stable versions',
             texto:
-              'Download and update reads the official sites (windows.php.net, dev.mysql.com, nodejs.org, GitHub) and installs PHP, MySQL, Node.js, Mailpit and Redis side by side with the versions you already have. Your settings and data are kept.',
+              'Download and update reads the official sites (windows.php.net, dev.mysql.com, nodejs.org, GitHub) and installs Apache, Nginx, Caddy, PHP, MySQL, MariaDB, PostgreSQL, MongoDB, Node.js, Mailpit, Redis and Memcached side by side with the versions you already have. Your settings and data are kept.',
           },
           {
             titulo: 'More than one of each',
@@ -97,7 +97,7 @@ export const en: Textos = {
           {
             titulo: 'Every site gets an address',
             texto:
-              "Each folder in www opens at http://name.test; Ninho writes the hosts file and the Apache and Nginx configs for you. One switch gives every site HTTPS, with a certificate from Ninho's local authority (trusted for your user only).",
+              "Each folder in www opens at http://name.test, and http://localhost shows a start page with your sites, active versions and quick links. Ninho writes the hosts file and the Apache and Nginx configs for you; one switch gives every site HTTPS with a certificate from Ninho's local authority (trusted for your user only).",
           },
           {
             titulo: 'Sites tab and PHP per site',
@@ -128,7 +128,7 @@ export const en: Textos = {
           {
             titulo: 'Databases',
             texto:
-              'Back up, restore and import .sql files for every MySQL server. Admin opens HeidiSQL when installed, otherwise Adminer. The root password can be changed from the Config menu and remembered, encrypted by Windows.',
+              'Back up, restore and import .sql files for MySQL and MariaDB. Admin opens HeidiSQL when installed, otherwise Adminer. The MySQL and MariaDB root password can be changed from the Config menu and remembered, encrypted by Windows.',
           },
           {
             titulo: 'Mail catcher',
@@ -161,9 +161,9 @@ export const en: Textos = {
               'Ninho.exe status --json, start and stop work without opening the window. With Ninho.exe mcp, agents such as Claude Code and Cursor can see and control your servers (an MCP server).',
           },
           {
-            titulo: 'Tray, themes and 18 languages',
+            titulo: 'Tray, themes, accessibility and 18 languages',
             texto:
-              'An icon next to the clock with a status dot (green, orange or grey); closing the window keeps Ninho running. Light, dark, or follow Windows. It follows the Windows language on the first start.',
+              'An icon next to the clock with a status dot (green, orange or grey); closing the window keeps Ninho running. Light, dark or Windows theme, screen reader and keyboard support through AccessKit, and 18 languages (follows Windows on the first start).',
           },
         ],
       },
@@ -178,10 +178,20 @@ export const en: Textos = {
     id: 'por-dentro',
     titulo: 'Inside Ninho',
     texto:
-      'Real screenshots of the program. They come from an earlier version (0.5.0): since then the theme became a single button, among other small changes. Ninho speaks 18 languages.',
+      CAPTURAS_ATUALIZADAS
+        ? `Real screenshots of Ninho ${VERSAO}. Shown in English; Ninho speaks 18 languages.`
+        : `Real screenshots of the program. They come from an earlier version (${CAPTURAS_VERSAO}): since then the theme became a single button, among other small changes. Ninho speaks 18 languages.`,
     principal: {
       escuro: 'Ninho control panel in the dark theme: a modules table with Apache and MySQL running, PHP Server and Mailpit ready to start.',
       claro: 'Ninho control panel in the light theme: a modules table with Apache and MySQL running, PHP Server and Mailpit ready to start.',
+    },
+    demo: {
+      legenda: 'Short walkthrough of Ninho: modules panel, Sites and Ports tabs, and the http://localhost start page.',
+      alt: 'Animated walkthrough of Ninho moving through the modules panel, Sites and Ports tabs, and the localhost start page.',
+    },
+    inicio: {
+      legenda: 'Start page at http://localhost: your sites in www, active versions and quick shortcuts.',
+      alt: 'Ninho start page at http://localhost listing local sites, active module versions and quick links.',
     },
     figuras: [
       {
@@ -234,7 +244,7 @@ export const en: Textos = {
       {
         titulo: 'Start all',
         texto:
-          'Click <strong>Start all</strong>. Your sites live in <code>www</code>: <code>www\\blog</code> answers at <code>http://blog.test</code>.',
+          'Click <strong>Start all</strong>. Open <code>http://localhost</code> for the start page with your projects, or open any folder in <code>www</code> directly: <code>www\\blog</code> answers at <code>http://blog.test</code>.',
       },
     ],
     downloadsTitulo: 'Release files',
@@ -253,7 +263,7 @@ export const en: Textos = {
       titulo: 'Prefer a package manager?',
       scoop: 'On Scoop, the package is already on the current version:',
       scoopCmd: 'scoop bucket add ninho https://github.com/phmrmkv/scoop-ninho\nscoop install ninho',
-      winget: 'On WinGet the package has been submitted and is under review at Microsoft: you cannot install it from there yet. Coming soon.',
+      winget: `On WinGet the package has been submitted (${ext(LINKS.wingetPr, 'PR #479913')}) and is under review at Microsoft: you cannot install it from there yet. Coming soon.`,
       copiar: 'Copy',
       copiado: 'Copied',
       copiarRotulo: 'Copy the commands',

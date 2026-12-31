@@ -1,4 +1,4 @@
-import { VERSAO, ARQUIVOS, LINKS } from '@/dados/ninho';
+import { VERSAO, CAPTURAS_VERSAO, CAPTURAS_ATUALIZADAS, ARQUIVOS, LINKS } from '@/dados/ninho';
 import type { Textos } from './tipos';
 
 const ext = (href: string, texto: string) => `<a href="${href}" rel="noopener">${texto}</a>`;
@@ -77,7 +77,7 @@ export const es: Textos = {
           {
             titulo: 'Siempre la última versión estable',
             texto:
-              'La opción Descargar y actualizar consulta los sitios oficiales (windows.php.net, dev.mysql.com, nodejs.org y GitHub) e instala PHP, MySQL, Node.js, Mailpit y Redis junto a las versiones que ya tienes. Tus datos y ajustes se conservan.',
+              'La opción Descargar y actualizar consulta los sitios oficiales (windows.php.net, dev.mysql.com, nodejs.org y GitHub) e instala Apache, Nginx, Caddy, PHP, MySQL, MariaDB, PostgreSQL, MongoDB, Node.js, Mailpit, Redis y Memcached junto a las versiones que ya tienes. Tus datos y ajustes se conservan.',
           },
           {
             titulo: 'Varias instancias a la vez',
@@ -97,7 +97,7 @@ export const es: Textos = {
           {
             titulo: 'Una dirección para cada sitio',
             texto:
-              'Cada carpeta de www se abre en http://nombre.test. Ninho configura el archivo hosts, Apache y Nginx. Activa HTTPS con un interruptor para usar certificados emitidos por la autoridad local de Ninho. Solo tu cuenta de usuario confía en ella.',
+              'Cada carpeta de www se abre en http://nombre.test, y http://localhost muestra una página de inicio con tus sitios, versiones activas y accesos rápidos. Ninho configura el archivo hosts, Apache y Nginx; activa HTTPS con un interruptor para usar certificados emitidos por la autoridad local de Ninho (en los que solo confía tu cuenta).',
           },
           {
             titulo: 'Pestaña Sitios y PHP por proyecto',
@@ -128,7 +128,7 @@ export const es: Textos = {
           {
             titulo: 'Bases de datos',
             texto:
-              'Crea copias de seguridad, restaura datos e importa archivos .sql de cada instancia de MySQL. El botón Admin abre HeidiSQL si lo tienes instalado o Adminer en caso contrario. Cambia la contraseña de root en el menú Config y, si quieres, guárdala cifrada con Windows.',
+              'Crea copias de seguridad, restaura datos e importa archivos .sql en MySQL y MariaDB. El botón Admin abre HeidiSQL si lo tienes instalado o Adminer en caso contrario. Cambia la contraseña de root de MySQL y MariaDB desde el menú Config y, si quieres, guárdala cifrada con Windows.',
           },
           {
             titulo: 'Correos capturados',
@@ -161,9 +161,9 @@ export const es: Textos = {
               'Ninho.exe status --json, start y stop funcionan sin abrir la ventana. Con Ninho.exe mcp, agentes como Claude Code y Cursor pueden consultar y controlar tus servidores mediante MCP.',
           },
           {
-            titulo: 'Bandeja del sistema, temas y 18 idiomas',
+            titulo: 'Bandeja, temas, accesibilidad y 18 idiomas',
             texto:
-              'El ícono junto al reloj muestra el estado con un punto verde, naranja o gris. Ninho sigue activo al cerrar la ventana. Elige el tema claro, oscuro o el de Windows. Al iniciarse por primera vez, usa el idioma de Windows.',
+              'El ícono junto al reloj muestra el estado con un punto verde, naranja o gris; Ninho sigue activo al cerrar la ventana. Elige el tema claro, oscuro o el de Windows, usa lectores de pantalla y teclado gracias a AccessKit y aprovecha sus 18 idiomas (usa el idioma de Windows al iniciarse por primera vez).',
           },
         ],
       },
@@ -178,10 +178,20 @@ export const es: Textos = {
     id: 'por-dentro',
     titulo: 'Ninho por dentro',
     texto:
-      'Estas capturas reales muestran la versión 0.5.0 en inglés. Desde entonces hicimos pequeños cambios, como reunir los controles del tema en un solo botón. Ninho está disponible en 18 idiomas, incluido el portugués.',
+      CAPTURAS_ATUALIZADAS
+        ? `Capturas reales de Ninho ${VERSAO}. Están en inglés; el programa está disponible en 18 idiomas, incluido el español.`
+        : `Estas capturas reales muestran la versión ${CAPTURAS_VERSAO} en inglés. Desde entonces hicimos pequeños cambios, como reunir los controles del tema en un solo botón. Ninho está disponible en 18 idiomas, incluido el español.`,
     principal: {
       escuro: 'Panel de Ninho en modo oscuro con Apache y MySQL en ejecución y PHP Server y Mailpit listos para iniciar.',
       claro: 'Panel de Ninho en modo claro con Apache y MySQL en ejecución y PHP Server y Mailpit listos para iniciar.',
+    },
+    demo: {
+      legenda: 'Recorrido breve por Ninho: panel de módulos, pestañas Sitios y Puertos y página de inicio en http://localhost.',
+      alt: 'Demostración animada de Ninho recorriendo el panel de módulos, las pestañas Sitios y Puertos y la página de inicio en localhost.',
+    },
+    inicio: {
+      legenda: 'Página de inicio en http://localhost: tus sitios en www, versiones activas y accesos rápidos.',
+      alt: 'Página de inicio de Ninho en http://localhost con la lista de sitios locales, versiones activas de los módulos y accesos rápidos.',
     },
     figuras: [
       {
@@ -234,7 +244,7 @@ export const es: Textos = {
       {
         titulo: 'Inicia los servicios',
         texto:
-          'Haz clic en <strong>Iniciar todo</strong>. Guarda tus sitios en <code>www</code>. La carpeta <code>www\\blog</code> estará disponible en <code>http://blog.test</code>.',
+          'Haz clic en <strong>Iniciar todo</strong>. Abre <code>http://localhost</code> para ver la página de inicio con tus proyectos, o accede directamente a cada carpeta de <code>www</code>: <code>www\\blog</code> estará disponible en <code>http://blog.test</code>.',
       },
     ],
     downloadsTitulo: 'Archivos de la versión',
@@ -253,7 +263,7 @@ export const es: Textos = {
       titulo: '¿Prefieres un gestor de paquetes?',
       scoop: 'Scoop ya tiene la versión más reciente.',
       scoopCmd: 'scoop bucket add ninho https://github.com/phmrmkv/scoop-ninho\nscoop install ninho',
-      winget: 'Microsoft está revisando el paquete de WinGet. Podrás instalarlo desde allí cuando lo aprueben.',
+      winget: `En WinGet el paquete fue enviado (${ext(LINKS.wingetPr, 'PR #479913')}) y está en revisión por Microsoft: todavía no se puede instalar desde allí. Próximamente.`,
       copiar: 'Copiar',
       copiado: 'Copiado',
       copiarRotulo: 'Copiar los comandos',

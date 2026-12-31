@@ -36,5 +36,8 @@ Site estático para a Hostinger (Apache). Publicar o conteúdo de `dist/`. O `.h
 
 ## Pendências do conteúdo
 
-- As capturas são da versão 0.5.0 do Ninho (o site avisa); trocar por capturas da 0.7.0 quando houver, mantendo os nomes de arquivo.
-- WinGet: hoje aparece só como "em breve". Quando o pacote for aprovado, trocar o texto em `pacotes.winget` nos três dicionários e acrescentar `winget install Phmrmkv.Ninho`.
+- **Capturas e demonstração animada (`src/assets/capturas/`)**: hoje o site exibe as 7 capturas PNG da versão 0.5.0 (com aviso automático controlado por `CAPTURAS_VERSAO` em `src/dados/ninho.ts`). Para acoplar as novas mídias da v0.7.0 sem mexer nos componentes:
+  1. Substitua os 7 PNGs em `src/assets/capturas/` mantendo os nomes (`painel.png`, `painel-claro.png`, `sites.png`, `portas.png`, `baixar-e-atualizar.png`, `verificar.png`, `boas-vindas.png`) e mude `CAPTURAS_VERSAO = VERSAO` em `src/dados/ninho.ts`.
+  2. Opcionalmente, adicione `demo.webm` (e/ou `demo.mp4`, `demo.gif`) em `src/assets/capturas/` — a seção **Por dentro** renderiza automaticamente um player `<video>` acessível (ou `<img>` para GIF) respeitando `prefers-reduced-motion`.
+  3. Opcionalmente, adicione `inicio.png` (ou `localhost.png`) em `src/assets/capturas/` — a captura da página inicial `http://localhost` entra automaticamente na galeria em PT, EN e ES.
+- **WinGet**: hoje aparece em análise na Microsoft (PR #479913), sem instrução de instalação. Quando o pacote for aprovado, trocar o texto em `pacotes.winget` nos três dicionários e acrescentar `winget install Phmrmkv.Ninho`.

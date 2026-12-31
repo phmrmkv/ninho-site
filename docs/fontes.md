@@ -31,7 +31,7 @@ Repositório do Ninho (público, cópia rasa lida em 2026-11-18): `phmrmkv/Ninho
 | Baixar e atualizar lê windows.php.net, dev.mysql.com, nodejs.org, GitHub; instala ao lado das versões antigas; configurações e dados ficam | README 30-32 |
 | Mais de um de cada: dois MySQL com pasta de dados própria, vários PHP e Redis em portas diferentes | README 36-37 |
 | Tabela com PID, porta, Ligar/Desligar, Admin, Config, Logs; estilo XAMPP; menus estilo WampServer (versão e extensões do PHP) | README 38-39, 48 |
-| Cada pasta de `www` vira `http://nome.test`; hosts e configs do Apache/Nginx escritos pelo Ninho | README 51 |
+| Cada pasta de `www` vira `http://nome.test`; `http://localhost` mostra página inicial com sites, versões ativas e atalhos; hosts e configs do Apache/Nginx escritos pelo Ninho | README 51; SRC `home.rs`; CHANGELOG 0.7.0 |
 | HTTPS com um interruptor, certificado da autoridade local, confiável só para o usuário | README 53; CHANGELOG 0.3.0 |
 | Aba Sites: tipo (Laravel, WordPress, Symfony, Node.js), endereço, Abrir, Terminal, VS Code | README 54 |
 | PHP por site, em servidor próprio, ao lado do Apache | README 55; CHANGELOG 0.3.0 |
@@ -41,8 +41,8 @@ Repositório do Ninho (público, cópia rasa lida em 2026-11-18): `phmrmkv/Ninho
 | QR code para abrir o link no celular | CHANGELOG 0.4.0; FEATURES 89; SITE |
 | Aba Portas: programa escutando, quem usa 80/3306, encerrar; Windows e a porta 1025, troca com um clique | README 33-35, 62 |
 | Contêineres do Docker na aba Portas quando o Docker roda | README 52; CHANGELOG 0.7.0 |
-| Bancos: backup, restauração, importar `.sql`; Admin abre HeidiSQL ou Adminer | README 49, 57 |
-| Senha do root pelo menu Config, guardada criptografada pelo Windows (DPAPI) | README 60, 128-138; CHANGELOG 0.7.0 |
+| Bancos: backup, restauração, importar `.sql` no MySQL e MariaDB; Admin abre HeidiSQL ou Adminer | README 49, 57 |
+| Senha do root do MySQL e MariaDB pelo menu Config, guardada criptografada pelo Windows (DPAPI) | README 60, 128-138; CHANGELOG 0.7.0 |
 | Mailpit pega os e-mails; caixa de entrada pelo Admin | README 63 |
 | PHP, cliente MySQL, Node.js/npm, Composer e Git no PATH do Terminal (os dois últimos se estiverem presentes) | README 46 |
 | Xdebug em um clique; extensões do PHP pelo menu Config; logs ao vivo com filtro | README 48, 58, 66 |
@@ -52,7 +52,7 @@ Repositório do Ninho (público, cópia rasa lida em 2026-11-18): `phmrmkv/Ninho
 | Linha de comando: `status --json`, `start`, `stop`, `--install` | README 67; SITE; SRC `cli.rs` 2-7 |
 | `Ninho.exe mcp`, servidor MCP (stdio); ferramentas status, start, stop, restart, list_sites, read_log; comandos do Claude Code e do Cursor | README 182-199 |
 | Bandeja com ponto verde/laranja/cinza; fechar a janela mantém o Ninho rodando | README 64 |
-| Temas claro, escuro ou do Windows | README 65 |
+| Temas claro, escuro ou do Windows; acessibilidade com leitores de tela e teclado via AccessKit | README 65; CHANGELOG 0.7.0 (AccessKit) |
 | 18 idiomas, segue o idioma do Windows na primeira vez | README 74; CHANGELOG 0.5.0 |
 | Módulos: Apache, Nginx, Caddy, PHP, MySQL 8.4 LTS, MariaDB LTS, PostgreSQL, MongoDB, Node.js LTS, Redis, Memcached, Mailpit, Xdebug, Composer | README 45-46, 58; SITE (chips); CHANGELOG 0.7.0 (MongoDB, Caddy) |
 | MySQL 9 não é oferecido porque converte a pasta de dados e não há volta | README 221-222; `docs/baixar-e-atualizar.png` |
@@ -72,7 +72,7 @@ Repositório do Ninho (público, cópia rasa lida em 2026-11-18): `phmrmkv/Ninho
 | Nomes dos arquivos da release: Ninho-x64.exe, Ninho-x86.exe, Ninho-linux-x64, Ninho-macos-arm64, Ninho-macos-x64, SHA256SUMS.txt | README 84, 148; briefing da frente |
 | Links `releases/latest/download/<arquivo>` respondem 302 (conferido com HEAD em 2026-11-18) | teste feito na entrega |
 | Scoop: `scoop bucket add ninho https://github.com/phmrmkv/scoop-ninho` e `scoop install ninho`; pacote na 0.7.0 | README 93-95; LANC (bucket pronto); `packaging/scoop/ninho.json` |
-| WinGet: proposta enviada e em análise, ainda não instala | LANC ("Pacote no winget" 🟡); briefing da frente. O README (93) ainda lista `winget install`, por isso o site NÃO o oferece |
+| WinGet: proposta enviada (`microsoft/winget-pkgs` PR #479913) e em análise na Microsoft, ainda não instala | LANC ("Pacote no winget" 🟡); briefing da frente. O README (93) ainda lista `winget install`, por isso o site NÃO o oferece |
 | Comandos de terminal `Ninho.exe status --json`, `start mysql`, `--install php mysql nodejs` | SITE; README 67; SRC `cli.rs` 6 |
 
 ## Linux e macOS (prévia)

@@ -181,3 +181,32 @@ document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((botao) =>
     }, 2000);
   });
 });
+
+/* ---------- Demonstração em vídeo (respeita prefers-reduced-motion e pausa fora da tela) ---------- */
+const demoVideos = document.querySelectorAll<HTMLVideoElement>('[data-demo-video]');
+if (demoVideos.length > 0 && 'IntersectionObserver' in window) {
+  demoVideos.forEach((video) => {
+    let pausadoManual = false;
+    video.addEventListener('pause', () => {
+      if (video.dataset.pausaAuto !== '1') pausadoManual = true;
+      delete video.dataset.pausaAuto;
+    });
+    video.addEventListener('play', () => {
+      pausadoManual = false;
+    });
+    const io = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((en) => {
+          if (en.isIntersecting) {
+            if (!reduzido() && !pausadoManual) void video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.dataset.pausaAuto = '1';
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(video);
+  });
+}

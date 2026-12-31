@@ -249,10 +249,14 @@
 
 /* ---------- Capturas ---------- */
 .janela { margin-top: 2.5rem; border: 2px solid var(--borda); border-radius: 0.9rem; overflow: hidden; background: var(--superficie); }
-.janela img { display: block; width: 100%; height: auto; }
+.janela img,
+.janela video { display: block; width: 100%; height: auto; }
 .shot-escuro { display: none; }
 :root[data-theme="dark"] .shot-escuro { display: block; }
 :root[data-theme="dark"] .shot-claro { display: none; }
+.demo-bloco { margin: 2rem 0 0; }
+.demo-bloco .janela { margin-top: 0; }
+.demo-bloco figcaption { color: var(--suave); font-size: 0.95rem; margin-top: 0.65rem; max-width: 62ch; }
 .galeria { display: grid; gap: 2rem; margin-top: 2rem; }
 @media (min-width: 768px) { .galeria { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.25rem 2rem; } }
 .galeria figure { margin: 0; }

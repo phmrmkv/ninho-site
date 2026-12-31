@@ -1,4 +1,4 @@
-import { VERSAO, ARQUIVOS, LINKS } from '@/dados/ninho';
+import { VERSAO, CAPTURAS_VERSAO, CAPTURAS_ATUALIZADAS, ARQUIVOS, LINKS } from '@/dados/ninho';
 
 const ext = (href: string, texto: string) => `<a href="${href}" rel="noopener">${texto}</a>`;
 
@@ -76,7 +76,7 @@ export const pt = {
           {
             titulo: 'Sempre a versão estável mais nova',
             texto:
-              'Baixar e atualizar lê os sites oficiais (windows.php.net, dev.mysql.com, nodejs.org, GitHub) e instala PHP, MySQL, Node.js, Mailpit e Redis ao lado do que você já tem. Configurações e dados ficam.',
+              'Baixar e atualizar lê os sites oficiais (windows.php.net, dev.mysql.com, nodejs.org, GitHub) e instala Apache, Nginx, Caddy, PHP, MySQL, MariaDB, PostgreSQL, MongoDB, Node.js, Mailpit, Redis e Memcached ao lado do que você já tem. Configurações e dados ficam.',
           },
           {
             titulo: 'Mais de um de cada',
@@ -96,7 +96,7 @@ export const pt = {
           {
             titulo: 'Todo site ganha um endereço',
             texto:
-              'Cada pasta em www abre em http://nome.test; o Ninho escreve o arquivo hosts e as configurações do Apache e do Nginx. Com um interruptor, os sites ganham HTTPS, com certificado da autoridade local do Ninho (confiável só para o seu usuário).',
+              'Cada pasta em www abre em http://nome.test e http://localhost mostra uma página inicial com seus sites, versões ativas e atalhos rápidos. O Ninho escreve o arquivo hosts e as configurações do Apache e do Nginx; com um interruptor, os sites ganham HTTPS com certificado da autoridade local do Ninho (confiável só para o seu usuário).',
           },
           {
             titulo: 'Aba Sites e PHP por site',
@@ -127,7 +127,7 @@ export const pt = {
           {
             titulo: 'Bancos de dados',
             texto:
-              'Faça backup, restaure e importe arquivos .sql de cada MySQL. O Admin abre o HeidiSQL, se estiver instalado, ou o Adminer. A senha do root muda pelo menu Config e pode ficar guardada, criptografada pelo Windows.',
+              'Faça backup, restaure e importe arquivos .sql no MySQL e no MariaDB. O Admin abre o HeidiSQL, se estiver instalado, ou o Adminer. A senha do root do MySQL e do MariaDB muda pelo menu Config e pode ficar guardada, criptografada pelo Windows.',
           },
           {
             titulo: 'E-mails capturados',
@@ -160,9 +160,9 @@ export const pt = {
               'Ninho.exe status --json, start e stop funcionam sem abrir a janela. Com Ninho.exe mcp, agentes como o Claude Code e o Cursor veem e controlam os seus servidores (servidor MCP).',
           },
           {
-            titulo: 'Bandeja, temas e 18 idiomas',
+            titulo: 'Bandeja, temas, acessibilidade e 18 idiomas',
             texto:
-              'Ícone ao lado do relógio com um ponto de estado (verde, laranja ou cinza); fechar a janela mantém o Ninho rodando. Tema claro, escuro ou o do Windows. Segue o idioma do Windows na primeira vez.',
+              'Ícone ao lado do relógio com um ponto de estado (verde, laranja ou cinza); fechar a janela mantém o Ninho rodando. Tema claro, escuro ou do Windows, suporte a leitores de tela e teclado via AccessKit, e 18 idiomas (segue o idioma do Windows na primeira vez).',
           },
         ],
       },
@@ -177,10 +177,20 @@ export const pt = {
     id: 'por-dentro',
     titulo: 'Por dentro do Ninho',
     texto:
-      'Capturas reais do programa. Estão em inglês e são de uma versão anterior (a 0.5.0): de lá para cá o tema virou um botão só, entre outras mudanças pequenas. O Ninho fala 18 idiomas, inclusive português.',
+      CAPTURAS_ATUALIZADAS
+        ? `Capturas reais do Ninho ${VERSAO}. Estão em inglês; o programa fala 18 idiomas, inclusive português.`
+        : `Capturas reais do programa. Estão em inglês e são de uma versão anterior (a ${CAPTURAS_VERSAO}): de lá para cá o tema virou um botão só, entre outras mudanças pequenas. O Ninho fala 18 idiomas, inclusive português.`,
     principal: {
       escuro: 'Painel do Ninho no tema escuro: tabela de módulos com Apache e MySQL rodando, PHP Server e Mailpit prontos para ligar.',
       claro: 'Painel do Ninho no tema claro: tabela de módulos com Apache e MySQL rodando, PHP Server e Mailpit prontos para ligar.',
+    },
+    demo: {
+      legenda: 'Demonstração rápida do Ninho: painel de módulos, abas Sites e Portas e página inicial em http://localhost.',
+      alt: 'Demonstração animada do Ninho percorrendo o painel de módulos, as abas Sites e Portas e a página inicial em localhost.',
+    },
+    inicio: {
+      legenda: 'Página inicial em http://localhost: seus sites em www, versões ativas e atalhos rápidos.',
+      alt: 'Página inicial do Ninho em http://localhost listando os sites locais, as versões ativas dos módulos e links rápidos.',
     },
     figuras: [
       {
@@ -233,7 +243,7 @@ export const pt = {
       {
         titulo: 'Ligue tudo',
         texto:
-          'Clique em <strong>Ligar tudo</strong>. Seus sites ficam em <code>www</code>: a pasta <code>www\\blog</code> responde em <code>http://blog.test</code>.',
+          'Clique em <strong>Ligar tudo</strong>. Abra <code>http://localhost</code> para ver a página inicial com seus projetos, ou acesse cada pasta de <code>www</code> direto pelo endereço: <code>www\\blog</code> responde em <code>http://blog.test</code>.',
       },
     ],
     downloadsTitulo: 'Arquivos da versão',
@@ -252,7 +262,7 @@ export const pt = {
       titulo: 'Prefere um gerenciador de pacotes?',
       scoop: 'No Scoop, o pacote já está na versão atual:',
       scoopCmd: 'scoop bucket add ninho https://github.com/phmrmkv/scoop-ninho\nscoop install ninho',
-      winget: 'No WinGet o pacote foi enviado e está em análise na Microsoft: ainda não dá para instalar por lá. Em breve.',
+      winget: `No WinGet o pacote foi enviado (${ext(LINKS.wingetPr, 'PR #479913')}) e está em análise na Microsoft: ainda não dá para instalar por lá. Em breve.`,
       copiar: 'Copiar',
       copiado: 'Copiado',
       copiarRotulo: 'Copiar os comandos',

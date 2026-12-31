@@ -1,5 +1,6 @@
 ---
 // A página inicial inteira. Todos os idiomas usam este mesmo componente: só o dicionário muda.
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Cabecalho from './Cabecalho.astro';
@@ -15,6 +16,26 @@ import baixar from '@/assets/capturas/baixar-e-atualizar.png';
 import verificar from '@/assets/capturas/verificar.png';
 import boasVindas from '@/assets/capturas/boas-vindas.png';
 
+// Mídia opcional gerada pela frente visual: ao soltar demo.webm / demo.mp4 / demo.gif
+// ou inicio.png / localhost.png em src/assets/capturas/, entra automaticamente no build.
+const demos = import.meta.glob<string>('/src/assets/capturas/demo.{webm,mp4,gif}', {
+  eager: true,
+  import: 'default',
+});
+const demoWebm = demos['/src/assets/capturas/demo.webm'];
+const demoMp4 = demos['/src/assets/capturas/demo.mp4'];
+const demoGif = demos['/src/assets/capturas/demo.gif'];
+const temDemoVideo = Boolean(demoWebm || demoMp4);
+const temDemo = temDemoVideo || Boolean(demoGif);
+
+const capturasExtras = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/capturas/{inicio,localhost}.png',
+  { eager: true },
+);
+const capturaInicio =
+  capturasExtras['/src/assets/capturas/inicio.png']?.default ??
+  capturasExtras['/src/assets/capturas/localhost.png']?.default;
+
 interface Props {
   idioma: Idioma;
 }
@@ -28,7 +49,7 @@ const jsonld = {
   name: 'Ninho',
   url: new URL(ROTAS[idioma], SITE).href,
   inLanguage: t.htmlLang,
-  operatingSystem: 'Windows 10, Windows 11',
+  operatingSystem: 'Windows 10, Windows 11, Linux, macOS',
   applicationCategory: 'DeveloperApplication',
   license: 'https://opensource.org/licenses/MIT',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -158,10 +179,57 @@ const chevron =
           decoding="async"
         />
       </div>
+      {
+        temDemo && (
+          <figure class="demo-bloco" data-reveal>
+            <div class="janela janela-demo">
+              {temDemoVideo ? (
+                <video
+                  controls
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster={painelEscuro.src}
+                  data-demo-video
+                  aria-label={t.dentro.demo.alt}
+                >
+                  {demoWebm && <source src={demoWebm} type="video/webm" />}
+                  {demoMp4 && <source src={demoMp4} type="video/mp4" />}
+                  {demoGif && <img src={demoGif} alt={t.dentro.demo.alt} loading="lazy" decoding="async" />}
+                </video>
+              ) : (
+                <img src={demoGif} alt={t.dentro.demo.alt} loading="lazy" decoding="async" />
+              )}
+            </div>
+            <figcaption>{t.dentro.demo.legenda}</figcaption>
+          </figure>
+        )
+      }
       <div class="galeria">
         {
+          capturaInicio && (
+            <figure data-reveal style="--i:0">
+              <div class="janela">
+                <Picture
+                  src={capturaInicio}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="webp"
+                  widths={[480, 720, 1000]}
+                  sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 100vw"
+                  quality={80}
+                  alt={t.dentro.inicio.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{t.dentro.inicio.legenda}</figcaption>
+            </figure>
+          )
+        }
+        {
           t.dentro.figuras.map((f, i) => (
-            <figure data-reveal style={`--i:${i % 2}`}>
+            <figure data-reveal style={`--i:${(i + (capturaInicio ? 1 : 0)) % 2}`}>
               <div class="janela">
                 <Picture
                   src={imagens[f.chave as keyof typeof imagens]}
@@ -211,7 +279,7 @@ const chevron =
               <span class="cmd-aviso" role="status" data-copiar-aviso></span>
             </div>
           </div>
-          <p>{t.comecar.pacotes.winget}</p>
+          <p set:html={t.comecar.pacotes.winget} />
         </div>
 
         <div class="sub-bloco">
@@ -219,6 +287,12 @@ const chevron =
           <p>{t.comecar.terminal.texto}</p>
           <div class="cmd">
             <pre id="cmd-terminal" tabindex="0">{t.comecar.terminal.cmd}</pre>
+            <div class="cmd-acoes">
+              <button type="button" class="btn btn-secundario btn-pequeno" data-copiar="cmd-terminal" data-copiado={t.comecar.pacotes.copiado}>
+                <span data-copiar-rotulo>{t.comecar.pacotes.copiar}</span><span class="sr-only"> {t.comecar.pacotes.copiarRotulo}</span>
+              </button>
+              <span class="cmd-aviso" role="status" data-copiar-aviso></span>
+            </div>
           </div>
         </div>
       </div>
@@ -279,11 +353,27 @@ const chevron =
       <div class="duas-colunas">
         <div>
           <h3>{t.mcp.claude}</h3>
-          <div class="cmd"><pre tabindex="0">{t.mcp.claudeCmd}</pre></div>
+          <div class="cmd">
+            <pre id="cmd-mcp-claude" tabindex="0">{t.mcp.claudeCmd}</pre>
+            <div class="cmd-acoes">
+              <button type="button" class="btn btn-secundario btn-pequeno" data-copiar="cmd-mcp-claude" data-copiado={t.comecar.pacotes.copiado}>
+                <span data-copiar-rotulo>{t.comecar.pacotes.copiar}</span><span class="sr-only"> {t.comecar.pacotes.copiarRotulo}</span>
+              </button>
+              <span class="cmd-aviso" role="status" data-copiar-aviso></span>
+            </div>
+          </div>
         </div>
         <div>
           <h3>{t.mcp.cursor}</h3>
-          <div class="cmd"><pre tabindex="0">{t.mcp.cursorCmd}</pre></div>
+          <div class="cmd">
+            <pre id="cmd-mcp-cursor" tabindex="0">{t.mcp.cursorCmd}</pre>
+            <div class="cmd-acoes">
+              <button type="button" class="btn btn-secundario btn-pequeno" data-copiar="cmd-mcp-cursor" data-copiado={t.comecar.pacotes.copiado}>
+                <span data-copiar-rotulo>{t.comecar.pacotes.copiar}</span><span class="sr-only"> {t.comecar.pacotes.copiarRotulo}</span>
+              </button>
+              <span class="cmd-aviso" role="status" data-copiar-aviso></span>
+            </div>
+          </div>
         </div>
       </div>
       <p class="texto-secao">{t.mcp.ferramentas}</p>

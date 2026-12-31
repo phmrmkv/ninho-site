@@ -1,6 +1,9 @@
 // Dados do Ninho que mudam a cada versão. Para atualizar o site, mude VERSAO e DATA_VERSAO aqui.
 export const VERSAO = '0.7.0';
 export const DATA_VERSAO = '2026-11-14';
+// Versão exibida nas capturas em src/assets/capturas/. Ao trocar os PNGs para a versão atual, iguale a VERSAO.
+export const CAPTURAS_VERSAO: string = '0.5.0';
+export const CAPTURAS_ATUALIZADAS = CAPTURAS_VERSAO === VERSAO;
 
 export const SITE = 'https://ninho.phmr.com.br';
 export const REPO = 'https://github.com/phmrmkv/Ninho';
@@ -30,6 +33,7 @@ export const LINKS = {
   licencaGpl: `${REPO}/blob/main/LICENSE-GPL-3.0`,
   issues: `${REPO}/issues`,
   scoop: 'https://github.com/phmrmkv/scoop-ninho',
+  wingetPr: 'https://github.com/microsoft/winget-pkgs/pull/479913',
 } as const;
 
 export const IDIOMAS = ['pt', 'en', 'es'] as const;
